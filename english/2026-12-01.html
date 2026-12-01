@@ -36,9 +36,10 @@
   /* 슬라이드 */
   .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; align-items: flex-start; transition: height .2s; }
   .track::-webkit-scrollbar { display: none; }
-  .slide { flex: 0 0 100%; scroll-snap-align: start; padding: 4px 18px 20px; min-width: 0; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; padding: 2px 18px 20px; min-width: 0; }
   h1 { display: none; }
   h2 { margin: 0; padding: 14px 0 8px; font-size: 15px; color: var(--navy); border-bottom: 1px solid var(--line); }
+  .slide h2 { display: none; }  /* 탭 이름과 겹쳐서 숨김(2026-12-01). 스크립트가 안 돌면 세로 페이지에서 그대로 보임 */
   .card { padding: 13px 0; border-bottom: 1px solid var(--row); }
   .card:last-child { border-bottom: 0; }
   .card p { margin: 0; }
