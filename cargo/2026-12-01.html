@@ -34,68 +34,130 @@
 </head>
 <body>
 <main>
-<h1>화물뉴스 · 12/1 (화)</h1>
-<p class="meta">항공화물 주요 소식 · 기준 2026.12.01</p>
+<style>
+  /* 화물뉴스 카드뉴스 스타일 (Cargo News Brief v9, 2026-12-01 확정)
+     예약 작업 cargo-news-kakao 가 이 파일 내용을 그대로 body-cargo.html 맨 앞 style 블록 안에 붙인다. 고칠 때는 이 파일만 고친다.
+     한 장씩 넘기기(휴대폰·컴퓨터) · 크림 바탕 + 트리니티 테마 계열 · 큰 숫자는 기사에 수치가 있을 때만 */
+  :root { color-scheme: light; --bg:#F5F0EA; --card:#FFFDFB; --text:#4A453F; --sub:#8E8880; --line:#E7DFD5;
+    --up:#C8372D; --dn:#2F6FB2; --accent:#4A453F; --tag:#F7F7F7; --rose:#B0685A;
+    --kr:#7A6A8E; --kr-bg:#F0EDF4; --am:#B0685A; --am-bg:#F7ECE8; --eu:#6F7F64; --eu-bg:#EEF1EA;
+    --sa:#B4874E; --sa-bg:#F7EFE4; --gl:#7D766E; --gl-bg:#F1EEEA; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#F5F0EA; --card:#FFFDFB; --text:#4A453F; --sub:#8E8880; --line:#E7DFD5; --accent:#4A453F; --tag:#F7F7F7; } }
+  body { font-size:18px; font-variant-numeric: tabular-nums; }
 
-<h2>오늘의 핵심</h2>
-<div class="card"><ul>
-<li>글로브에어카고 코리아, 10월 1,500톤 취급(제3국향 26%)</li>
-<li>베트남항공·ECS그룹, 한국 화물 성장 협력 추진</li>
-<li>10월 항공화물 재증가, 미국 관세 압박 우려</li>
-<li>글로벌 항공화물 수요 전년 대비 4.6% 증가</li>
-</ul></div>
+  /* 카드 묶음: 한 장씩 가로로 넘김 */
+  .deck { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scroll-behavior:smooth;
+    margin:0 -16px; padding:2px 16px 14px; scroll-padding:0 16px; scrollbar-width:none; }
+  .deck::-webkit-scrollbar { display:none; }
+  .cd { flex:0 0 88%; max-width:520px; scroll-snap-align:start; scroll-margin-top:16px; background:var(--card); border-radius:20px; border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(74,69,63,.06); display:flex; flex-direction:column; min-height:560px; overflow:hidden; }
+  @media (min-width: 760px) { .deck { margin:0; padding:2px 0 14px; scroll-padding:0; } }
 
-<h2>주요 이슈</h2>
+  /* 넘기기 표시: 점(누르면 그 카드로) + 컴퓨터용 ‹ › */
+  .nav { display:flex; align-items:center; justify-content:center; gap:14px; padding:4px 0 14px; }
+  .dots { display:flex; gap:6px; align-items:center; }
+  .dots a { display:block; width:7px; height:7px; border-radius:50%; background:#DCD3C8; }
+  .dots a.on { background:var(--text); width:18px; border-radius:4px; }
+  .ar { display:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:#fff;
+    color:var(--text); text-decoration:none; font-size:20px; line-height:31px; text-align:center; font-weight:700; }
+  .ar:hover { background:var(--text); color:#fff; border-color:var(--text); }
+  .ar.off { visibility:hidden; }
+  @media (hover:hover) and (pointer:fine) { .ar { display:block; } .cv-s .tch { display:none; } }
+  @media not all and (hover:hover) { .cv-s .ms { display:none; } }
+  .up { color:var(--up); } .dn { color:var(--dn); }
 
-<div class="card">
-<span class="lv">한국발 · 베트남 경유</span>
-<h3>글로브에어카고 코리아, 10월 1,500톤 취급</h3>
-<ul>
-<li>10월 취급량 1,500톤 이상</li>
-<li>베트남 경유 제3국향 화물 400톤 초과</li>
-<li>전체 취급량의 26% 차지</li>
-<li>한국발 베트남 경유 환적 수요 규모 확인</li>
-</ul>
-<p class="src">출처: <a href="https://www.cargonews.co.kr/news/articleView.html?idxno=61336">카고뉴스</a> (2026.12.01)</p>
-</div>
+  /* 지역 색 (카드·표지 목록 공통) */
+  .kr { --rc:var(--kr); --rbg:var(--kr-bg); } .am { --rc:var(--am); --rbg:var(--am-bg); } .eu { --rc:var(--eu); --rbg:var(--eu-bg); }
+  .sa { --rc:var(--sa); --rbg:var(--sa-bg); } .gl { --rc:var(--gl); --rbg:var(--gl-bg); }
 
-<div class="card">
-<span class="lv">베트남 · 한국 협력</span>
-<h3>베트남항공·ECS그룹, 한국 화물 성장 협력</h3>
-<ul>
-<li>베트남항공과 ECS그룹, 한국 시장 화물 성장 협력 추진</li>
-<li>베트남항공의 한국 화물 사업 확대 흐름 반영</li>
-</ul>
-<p class="src">출처: <a href="https://aircargoweek.com/vietnam-airlines-and-ecs-group-cargo-growth-korea/">Air Cargo Week</a> (2026.11.30)</p>
-</div>
+  /* 표지: 큰 제목형(고정 지표 없음) */
+  .cover { background:#FBF4EE; }
+  .cv { padding:26px 22px 8px; flex:1; display:flex; flex-direction:column; }
+  .cv-top { display:flex; justify-content:space-between; align-items:center; }
+  .cv-k { font-size:14px; font-weight:800; color:var(--rose); letter-spacing:.3px; }
+  .cv-d { font-size:13px; color:var(--sub); }
+  .cv-bar { width:44px; height:5px; border-radius:3px; background:var(--rose); margin:30px 0 16px; }
+  .cv-h { font-size:31px; font-weight:800; line-height:1.3; letter-spacing:-.8px; margin:0; }
+  .cv-h em { font-style:normal; color:var(--rose); }
+  .cv-l { list-style:none; padding:0; margin:auto 0 0; padding-top:22px; }
+  .cv-l li { display:flex; gap:10px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:16px; font-weight:600; line-height:1.4; }
+  .cv-l li i { font-style:normal; font-size:12px; font-weight:700; color:#fff; background:var(--rc); border-radius:4px; padding:0 6px; line-height:18px; white-space:nowrap; min-width:46px; text-align:center; }
+  .cv-s { font-size:14px; color:var(--sub); margin:12px 0 0; }
 
-<div class="card">
-<span class="lv">미주 · 관세</span>
-<h3>10월 항공화물 재증가, 미국 관세가 추가 압박</h3>
-<ul>
-<li>IATA 기준 10월 항공화물 물동량 다시 증가</li>
-<li>성장 속도는 둔화</li>
-<li>신규 미국 관세가 추가 부담 요인</li>
-</ul>
-<p class="src">출처: <a href="https://www.aircargonews.net/data/2026/11/air-cargo-grows-again-in-october-but-us-tariffs-to-add-pressure/">Air Cargo News</a> (2026.11.30)</p>
-</div>
+  /* 지역 카드 */
+  .rb { padding:20px 22px 0; display:flex; align-items:center; gap:10px; }
+  .rb i { width:12px; height:12px; border-radius:50%; background:var(--rc); }
+  .rb b { font-size:22px; font-weight:800; letter-spacing:-.4px; }
+  .rb span { margin-left:auto; font-size:13px; color:var(--sub); }
+  .rbody { padding:14px 22px 6px; flex:1; display:flex; flex-direction:column; }
+  .hero { background:var(--rbg); border-radius:16px; padding:18px 18px 16px; }
+  .big { font-size:50px; font-weight:800; letter-spacing:-1.5px; line-height:1; }
+  .big.nt { color:var(--rc); }
+  .big-l { font-size:15px; color:var(--sub); margin-top:6px; line-height:1.4; }
+  /* 기사에 수치가 없을 때: 제목이 주인공 */
+  .hero.nonum h3 { font-size:25px; font-weight:800; margin:0; line-height:1.35; letter-spacing:-.3px; }
+  .hero.nonum .big-l { margin-top:8px; }
+  .pts { list-style:none; padding:0; margin:12px 0 0; }
+  .pts li { position:relative; padding:9px 0 9px 18px; font-size:17px; font-weight:600; line-height:1.45; border-top:1px solid var(--line); }
+  .pts li:first-child { border-top:0; }
+  .pts li::before { content:""; position:absolute; left:2px; top:18px; width:7px; height:7px; border-radius:50%; background:var(--rc); }
+  .so { margin-top:auto; border-left:4px solid var(--rc); padding:4px 0 4px 12px; font-size:16px; font-weight:700; line-height:1.45; }
+  .so small { display:block; font-size:12px; font-weight:700; color:var(--rc); }
+  .lk { display:flex; flex-wrap:wrap; gap:6px 14px; padding:14px 22px 4px; }
+  .lk a { font-size:13px; font-weight:700; color:var(--rc); text-decoration:none; }
+  .lk a::after { content:" ›"; }
+</style>
 
-<div class="card">
-<span class="lv">아시아태평양</span>
-<h3>10월 아태 화물량 증가, 기술·재고 비축 수요</h3>
-<ul>
-<li>AAPA 기준 10월 아태 항공사 화물량 증가</li>
-<li>기술 관련 화물과 재고 비축 수요가 견인</li>
-</ul>
-<p class="src">출처: <a href="https://www.aircargonews.net/data/2026/11/tech-and-stockpiling-boost-asia-pacific-cargo-volumes-in-october/">Air Cargo News</a> (2026.11.30)</p>
-</div>
+<div class="deck">
 
-<h2>시장 동향</h2>
-<div class="card">
-<span class="lv">글로벌 수요</span>
-<p style="font-size:28px;font-weight:700;color:var(--accent);margin:4px 0;">+4.6%</p>
-<p>글로벌 항공화물 수요, 전년 대비 증가(무역 압력 속)</p>
-<p class="src">출처: <a href="https://www.stattimes.com/air-cargo/global-air-cargo-demand-rises-46-amid-trade-pressures-12854078">STAT Times</a> (2026.11.30)</p>
+<section class="cd cover" id="c1">
+  <div class="cv">
+    <div class="cv-top"><span class="cv-k">항공화물 뉴스</span><span class="cv-d">12/1(화) · 기사 11/29~12/1</span></div>
+    <div class="cv-bar"></div>
+    <p class="cv-h">한국발 미국행 물량 <em>급증</em>,<br>미주 공간 경쟁 심화</p>
+    <ul class="cv-l">
+      <li class="am"><i>미주</i>미국행 물량 <b class="up">▲25%</b></li>
+      <li class="eu"><i>유럽</i>화물기 공급 <b class="dn">▼15%</b></li>
+      <li class="sa"><i>동남아</i>베트남 경유 환적 26%</li>
+    </ul>
+    <p class="cv-s"><span class="tch">옆으로 넘겨 보기 →</span><span class="ms">› 를 누르면 다음 카드</span></p>
+  </div>
+  <nav class="nav"><a class="ar off" href="#c0" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" class="on" aria-label="1번 카드"></a><a href="#c2" aria-label="2번 카드"></a><a href="#c3" aria-label="3번 카드"></a><a href="#c4" aria-label="4번 카드"></a></span><a class="ar" href="#c2" aria-label="다음 카드">›</a></nav>
+</section>
+
+<section class="cd am" id="c2">
+  <div class="rb"><i></i><b>미주</b><span>2건</span></div>
+  <div class="rbody">
+    <div class="hero"><div class="big up">▲25%</div><div class="big-l">한국·대만발 미국행 물량, 전년 대비 · WorldACD 47주차</div></div>
+    <ul class="pts"><li>AI·서버 화물 공간 확보 경쟁 심화</li><li>10월 물동량 재증가, 미국 관세는 부담</li></ul>
+    <div class="so"><small>시사점</small>관세 전 선출하로 공간 수요 강세 가능성</div>
+  </div>
+  <div class="lk"><a href="https://www.cargopress.co.kr/korean/news_view.php?nd=7741">카고프레스 11.29</a><a href="https://www.cargopress.co.kr/korean/news_view.php?nd=7740">카고프레스 11.29</a><a href="https://www.aircargonews.net/data/2026/11/air-cargo-grows-again-in-october-but-us-tariffs-to-add-pressure/">Air Cargo News 11.30</a></div>
+  <nav class="nav"><a class="ar" href="#c1" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" aria-label="1번 카드"></a><a href="#c2" class="on" aria-label="2번 카드"></a><a href="#c3" aria-label="3번 카드"></a><a href="#c4" aria-label="4번 카드"></a></span><a class="ar" href="#c3" aria-label="다음 카드">›</a></nav>
+</section>
+
+<section class="cd eu" id="c3">
+  <div class="rb"><i></i><b>유럽</b><span>1건</span></div>
+  <div class="rbody">
+    <div class="hero"><div class="big dn">▼15%</div><div class="big-l">아시아·중동발 유럽행 화물기 공급, 전년 대비 · 11/24까지 2주</div></div>
+    <ul class="pts"><li>부다페스트 ▼36% · 파리 CDG ▼27%</li><li>리에주 ▼24%, 이커머스 거점 감소 폭 큼</li></ul>
+    <div class="so"><small>시사점</small>공급 감소, 연말 운임 방향의 변수</div>
+  </div>
+  <div class="lk"><a href="https://www.cargopress.co.kr/korean/news_view.php?nd=7742">카고프레스 11.29</a></div>
+  <nav class="nav"><a class="ar" href="#c2" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" aria-label="1번 카드"></a><a href="#c2" aria-label="2번 카드"></a><a href="#c3" class="on" aria-label="3번 카드"></a><a href="#c4" aria-label="4번 카드"></a></span><a class="ar" href="#c4" aria-label="다음 카드">›</a></nav>
+</section>
+
+<section class="cd sa" id="c4">
+  <div class="rb"><i></i><b>동남아 · 아태</b><span>2건</span></div>
+  <div class="rbody">
+    <div class="hero"><div class="big nt">26%</div><div class="big-l">베트남 경유 제3국향 비중 · 글로브에어카고 코리아 10월</div></div>
+    <ul class="pts"><li>10월 1,500톤 취급, 베트남항공 한국 GSSA</li><li>아태 항공사 10월 화물량 증가(AAPA)</li></ul>
+    <div class="so"><small>시사점</small>베트남 경유 환적 수요 확인</div>
+  </div>
+  <div class="lk"><a href="https://www.cargonews.co.kr/news/articleView.html?idxno=61336">카고뉴스 12.01</a><a href="https://www.aircargonews.net/data/2026/11/tech-and-stockpiling-boost-asia-pacific-cargo-volumes-in-october/">Air Cargo News 11.30</a></div>
+  <nav class="nav"><a class="ar" href="#c3" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" aria-label="1번 카드"></a><a href="#c2" aria-label="2번 카드"></a><a href="#c3" aria-label="3번 카드"></a><a href="#c4" class="on" aria-label="4번 카드"></a></span><a class="ar off" href="#c5" aria-label="다음 카드">›</a></nav>
+</section>
+
 </div>
 
 </main>
