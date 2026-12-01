@@ -5,40 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>매일 영어 12/1</title>
-<!-- 매일 영어 전용 페이지 틀(2026-12-01): 카톡 그림 카드 v2와 같은 디자인(네이비·상단 주제 줄·핵심 구문 밑줄·고급만 표시).
-     본문(body-english.html) 구조는 그대로 쓰고 모양만 바꾼다. 화물뉴스는 template.html 을 계속 쓴다. -->
+<!-- 매일 영어 가로 넘김 페이지 틀(2026-12-01 적용, post-pending.ps1 이 영어 게시에 사용).
+     본문(body-english.html) 구조는 그대로 두고, 아래 스크립트가 <h2> 단위로 슬라이드를 만든다.
+     스크립트가 돌지 않으면 세로로 이어진 페이지로 보인다. ?s=3 처럼 주면 3번째 슬라이드로 연다(미리보기용). -->
 <style>
-  :root { --navy: #1F3A5F; --text: #1F2933; --sub: #6B7280; --line: #CBD5E1; --row: #E2E8F0; --tint: #EEF2F7; --mark: #C9D8EC; --bg: #F5F6F8; }
+  :root { --navy: #1F3A5F; --text: #1F2933; --sub: #6B7280; --line: #CBD5E1; --row: #E2E8F0; --tint: #EEF2F7; --mark: #AFC6E4; --bg: #F5F6F8; }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 0 0 40px; background: var(--bg); color: var(--text);
-    font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  html, body { margin: 0; background: var(--bg); }
+  body { color: var(--text); font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, "Apple SD Gothic Neo", sans-serif;
     font-size: 16px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
   main { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 0 1px var(--row); }
-  h1 { margin: 0; background: var(--navy); color: #fff; font-size: 20px; font-weight: 700; letter-spacing: -.2px; padding: 16px 20px; }
-  .meta { margin: 0; background: var(--tint); color: var(--navy); font-size: 14px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
-  h2 { margin: 0; padding: 18px 20px 8px; font-size: 15px; font-weight: 700; color: var(--navy); border-top: 1px solid var(--line); }
-  h1 + .meta + h2 { border-top: 0; }
-  .card { margin: 0 20px; padding: 12px 0; border-top: 1px solid var(--row); }
-  h2 + .card { border-top: 1px solid var(--line); }
-  .card:has(+ h2), main > .card:last-child { padding-bottom: 16px; }
+  em { font-style: normal; }
+
+  /* 머리 띠·주제 줄(카드와 같게) */
+  .hd { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .hd b { font-size: 20px; letter-spacing: -.2px; }
+  .hd span { font-size: 13px; opacity: .9; }
+  .meta { margin: 0; background: var(--tint); color: var(--navy); font-size: 14px; padding: 9px 18px; border-bottom: 1px solid var(--line); }
+  .meta b { margin-right: 5px; } .meta i { font-style: normal; color: #94A3B8; margin: 0 8px; }
+
+  /* 탭·뜻 가리기 */
+  .bar { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 10px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 0 0 auto; border: 0; background: none; font: inherit; font-size: 14px; color: var(--sub); padding: 11px 8px 9px; border-bottom: 2px solid transparent; cursor: pointer; }
+  .tabs button.on { color: var(--navy); font-weight: 700; border-bottom-color: var(--navy); }
+  .tools { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px; font-size: 12px; color: var(--sub); background: var(--bg); }
+  .tools label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  /* 슬라이드 */
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; align-items: flex-start; transition: height .2s; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; padding: 4px 18px 20px; min-width: 0; }
+  h1 { display: none; }
+  h2 { margin: 0; padding: 14px 0 8px; font-size: 15px; color: var(--navy); border-bottom: 1px solid var(--line); }
+  .card { padding: 13px 0; border-bottom: 1px solid var(--row); }
+  .card:last-child { border-bottom: 0; }
   .card p { margin: 0; }
   .lv { display: none; }
-  .lv.adv { display: inline-block; font-size: 11px; font-weight: 400; background: var(--navy); color: #fff; border-radius: 3px; padding: 0 7px; margin-bottom: 4px; }
+  .lv.adv { display: inline-block; font-size: 11px; background: var(--navy); color: #fff; border-radius: 3px; padding: 0 7px; margin-bottom: 4px; }
   .en { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.15px; }
-  em { font-style: normal; }
-  .en em { font-style: normal; background: linear-gradient(transparent 60%, var(--mark) 60%); }
+  .en em { background: linear-gradient(transparent 58%, var(--mark) 58%); }
   .ko { font-size: 14px; color: var(--sub); margin-top: 3px !important; }
-  .tip { font-size: 13px; color: var(--sub); margin-top: 8px !important; padding: 7px 10px; background: var(--bg); border-radius: 4px; }
-  .dialog p { font-size: 16px; margin: 5px 0 !important; }
+  .tip { font-size: 13px; color: var(--sub); margin-top: 7px !important; padding-left: 10px; border-left: 2px solid var(--row); }
+  .dialog p { font-size: 16px; margin: 6px 0 !important; }
   .dialog b { color: var(--navy); margin-right: 4px; }
-  .dialog + .ko { margin-top: 10px !important; line-height: 1.7; }
-  h2:nth-of-type(5) ~ .card .en { font-size: 16px; font-weight: 400; line-height: 1.65; }
-  h2:nth-of-type(5) ~ .card .ko { margin-top: 8px !important; line-height: 1.65; }
-  a { color: var(--navy); }
+  .dialog + .ko { margin-top: 12px !important; line-height: 1.75; padding: 10px 12px; background: var(--bg); border-radius: 4px; }
+  .diary .en { font-size: 16px; font-weight: 400; line-height: 1.7; }
+  .diary .ko { margin-top: 10px !important; line-height: 1.7; }
+
+  /* 뜻 가리기: 뜻·해석을 흐리게, 누르면 보임 */
+  .quiz .card .ko:not(.show), .quiz .dialog + .ko:not(.show) { color: transparent; background: var(--row); border-radius: 4px; cursor: pointer; user-select: none; }
+
+  /* 아래 이동 */
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 24px; border-top: 1px solid var(--row); }
+  .nav button { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+  .nav button:disabled { color: #CBD5E1; cursor: default; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--navy); width: 18px; border-radius: 4px; }
 </style>
 </head>
 <body>
-<main>
+<main id="m">
 <h1>매일 영어 · 12/1 (화)</h1>
 <p class="meta">업무: 웨이팅 부킹 안내 · 일과: 출근길</p>
 
@@ -116,7 +145,78 @@
 
 </main>
 <script>
-  document.querySelectorAll('.lv').forEach(function (e) { if (e.textContent.trim() === '고급') e.classList.add('adv'); });
+(function () {
+  var m = document.getElementById('m');
+  var h1 = m.querySelector('h1'), meta = m.querySelector('.meta');
+  // 머리 띠: Daily English + 날짜(본문 h1 의 "M/D (요일)")
+  var d = h1 ? (h1.textContent.match(/(\d{1,2}\/\d{1,2})\s*(\([^)]*\))?/) || []) : [];
+  var hd = document.createElement('div'); hd.className = 'hd';
+  hd.innerHTML = '<b>Daily English</b><span>' + (d[1] || '') + (d[2] || '') + '</span>';
+  m.insertBefore(hd, m.firstChild);
+  // 주제 줄: "업무: A · 일과: B" → 굵은 라벨
+  if (meta) {
+    meta.innerHTML = meta.textContent.split('·').map(function (s) {
+      var p = s.split(':'); return p.length > 1 ? '<b>' + p[0].trim() + '</b>' + p.slice(1).join(':').trim() : s.trim();
+    }).join('<i>·</i>');
+  }
+  m.querySelectorAll('.lv').forEach(function (e) { if (e.textContent.trim() === '고급') e.classList.add('adv'); });
+
+  // h2 단위로 슬라이드 묶기
+  var hs = Array.prototype.slice.call(m.querySelectorAll('h2'));
+  if (hs.length < 2) return;
+  var track = document.createElement('div'); track.className = 'track';
+  var names = [];
+  hs.forEach(function (h, i) {
+    var s = document.createElement('section'); s.className = 'slide' + (i === hs.length - 1 ? ' diary' : '');
+    names.push(h.textContent.trim());
+    var n = h.nextSibling; s.appendChild(h);
+    while (n && n.nodeName !== 'H2') { var nx = n.nextSibling; s.appendChild(n); n = nx; }
+    track.appendChild(s);
+  });
+  var bar = document.createElement('div'); bar.className = 'bar';
+  bar.innerHTML = '<div class="tabs">' + names.map(function (t, i) { return '<button data-i="' + i + '">' + t + '</button>'; }).join('') +
+    '</div><div class="tools"><span id="pg"></span><label><input type="checkbox" id="qz">뜻 가리기</label></div>';
+  var nav = document.createElement('div'); nav.className = 'nav';
+  nav.innerHTML = '<button id="pv">← 이전</button><div class="dots">' + names.map(function () { return '<i></i>'; }).join('') + '</div><button id="nx">다음 →</button>';
+  m.appendChild(bar); m.appendChild(track); m.appendChild(nav);
+
+  var tabs = bar.querySelectorAll('.tabs button'), dots = nav.querySelectorAll('.dots i'), cur = -1;
+  function fit() { var s = track.children[cur]; if (s) track.style.height = s.scrollHeight + 'px'; }
+  function mark(i) {
+    if (i === cur) return; cur = i;
+    tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    dots.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+    document.getElementById('pg').textContent = (i + 1) + ' / ' + names.length;
+    document.getElementById('pv').disabled = i === 0;
+    document.getElementById('nx').disabled = i === names.length - 1;
+    fit();
+  }
+  function go(i, smooth) {
+    i = Math.max(0, Math.min(names.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' });
+    mark(i);
+    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView();
+  }
+  track.addEventListener('scroll', function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, { passive: true });
+  tabs.forEach(function (b) { b.onclick = function () { go(+b.dataset.i); }; });
+  document.getElementById('pv').onclick = function () { go(cur - 1); };
+  document.getElementById('nx').onclick = function () { go(cur + 1); };
+  window.addEventListener('resize', function () { go(cur, false); });
+
+  // 뜻 가리기: 켜면 뜻·해석이 가려지고, 누르면 하나씩 보임
+  document.getElementById('qz').onchange = function () {
+    m.classList.toggle('quiz', this.checked);
+    m.querySelectorAll('.ko.show').forEach(function (e) { e.classList.remove('show'); });
+  };
+  m.addEventListener('click', function (e) {
+    var k = e.target.closest && e.target.closest('.ko');
+    if (k && m.classList.contains('quiz')) k.classList.toggle('show');
+  });
+
+  var q = +(new URLSearchParams(location.search).get('s') || 1) - 1;
+  mark(0); go(q, false);
+})();
 </script>
 </body>
 </html>
