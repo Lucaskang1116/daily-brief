@@ -5,31 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>매일 영어 12/1</title>
+<!-- 매일 영어 전용 페이지 틀(2026-12-01): 카톡 그림 카드 v2와 같은 디자인(네이비·상단 주제 줄·핵심 구문 밑줄·고급만 표시).
+     본문(body-english.html) 구조는 그대로 쓰고 모양만 바꾼다. 화물뉴스는 template.html 을 계속 쓴다. -->
 <style>
-  :root { --bg: #f6f7f9; --card: #ffffff; --text: #1c1e21; --sub: #5f6670; --line: #e3e6ea; --accent: #2457d6; --tag: #eef2fd; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #15171a; --card: #1f2226; --text: #eceef1; --sub: #a3aab4; --line: #30343a; --accent: #8fb0ff; --tag: #283352; }
-  }
+  :root { --navy: #1F3A5F; --text: #1F2933; --sub: #6B7280; --line: #CBD5E1; --row: #E2E8F0; --tint: #EEF2F7; --mark: #C9D8EC; --bg: #F5F6F8; }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 20px 16px 48px; background: var(--bg); color: var(--text);
-    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-    font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
-  main { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .meta { color: var(--sub); font-size: 14px; margin: 0 0 20px; }
-  h2 { font-size: 17px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
-  .card h3 { font-size: 16px; margin: 0 0 6px; }
-  .card p { margin: 6px 0; }
-  .lv { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--tag);
-    border-radius: 6px; padding: 1px 8px; margin-bottom: 6px; }
-  .en { font-size: 17px; font-weight: 600; margin: 2px 0; }
-  .ko { margin: 2px 0; }
-  .tip, .src { color: var(--sub); font-size: 14px; margin: 6px 0 0; }
-  .dialog { border-left: 3px solid var(--line); padding-left: 12px; margin: 8px 0 0; font-size: 15px; }
-  .dialog p { margin: 4px 0; }
-  ul { padding-left: 20px; margin: 6px 0; }
-  a { color: var(--accent); }
+  body { margin: 0; padding: 0 0 40px; background: var(--bg); color: var(--text);
+    font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 0 1px var(--row); }
+  h1 { margin: 0; background: var(--navy); color: #fff; font-size: 20px; font-weight: 700; letter-spacing: -.2px; padding: 16px 20px; }
+  .meta { margin: 0; background: var(--tint); color: var(--navy); font-size: 14px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+  h2 { margin: 0; padding: 18px 20px 8px; font-size: 15px; font-weight: 700; color: var(--navy); border-top: 1px solid var(--line); }
+  h1 + .meta + h2 { border-top: 0; }
+  .card { margin: 0 20px; padding: 12px 0; border-top: 1px solid var(--row); }
+  h2 + .card { border-top: 1px solid var(--line); }
+  .card:has(+ h2), main > .card:last-child { padding-bottom: 16px; }
+  .card p { margin: 0; }
+  .lv { display: none; }
+  .lv.adv { display: inline-block; font-size: 11px; font-weight: 400; background: var(--navy); color: #fff; border-radius: 3px; padding: 0 7px; margin-bottom: 4px; }
+  .en { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.15px; }
+  em { font-style: normal; }
+  .en em { font-style: normal; background: linear-gradient(transparent 60%, var(--mark) 60%); }
+  .ko { font-size: 14px; color: var(--sub); margin-top: 3px !important; }
+  .tip { font-size: 13px; color: var(--sub); margin-top: 8px !important; padding: 7px 10px; background: var(--bg); border-radius: 4px; }
+  .dialog p { font-size: 16px; margin: 5px 0 !important; }
+  .dialog b { color: var(--navy); margin-right: 4px; }
+  .dialog + .ko { margin-top: 10px !important; line-height: 1.7; }
+  h2:nth-of-type(5) ~ .card .en { font-size: 16px; font-weight: 400; line-height: 1.65; }
+  h2:nth-of-type(5) ~ .card .ko { margin-top: 8px !important; line-height: 1.65; }
+  a { color: var(--navy); }
 </style>
 </head>
 <body>
@@ -110,5 +115,8 @@
 </div>
 
 </main>
+<script>
+  document.querySelectorAll('.lv').forEach(function (e) { if (e.textContent.trim() === '고급') e.classList.add('adv'); });
+</script>
 </body>
 </html>
