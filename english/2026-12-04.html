@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>매일 영어 12/4</title>
+<!-- 매일 영어 가로 넘김 페이지 틀(2026-12-01 적용, post-pending.ps1 이 영어 게시에 사용).
+     본문(body-english.html) 구조는 그대로 두고, 아래 스크립트가 <h2> 단위로 슬라이드를 만든다.
+     스크립트가 돌지 않으면 세로로 이어진 페이지로 보인다. ?s=3 처럼 주면 3번째 슬라이드로 연다(미리보기용). -->
+<style>
+  :root { --navy: #1F3A5F; --text: #1F2933; --sub: #6B7280; --line: #CBD5E1; --row: #E2E8F0; --tint: #EEF2F7; --mark: #AFC6E4; --bg: #F5F6F8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body { color: var(--text); font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 0 1px var(--row); }
+  em { font-style: normal; }
+
+  /* 머리 띠·주제 줄(카드와 같게) */
+  .hd { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .hd b { font-size: 20px; letter-spacing: -.2px; }
+  .hd span { font-size: 13px; opacity: .9; }
+  .meta { margin: 0; background: var(--tint); color: var(--navy); font-size: 14px; padding: 9px 18px; border-bottom: 1px solid var(--line); }
+  .meta b { margin-right: 5px; } .meta i { font-style: normal; color: #94A3B8; margin: 0 8px; }
+
+  /* 탭·뜻 가리기 */
+  .bar { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 10px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 0 0 auto; border: 0; background: none; font: inherit; font-size: 14px; color: var(--sub); padding: 11px 8px 9px; border-bottom: 2px solid transparent; cursor: pointer; }
+  .tabs button.on { color: var(--navy); font-weight: 700; border-bottom-color: var(--navy); }
+  .tools { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px; font-size: 12px; color: var(--sub); background: var(--bg); }
+  .tools label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  /* 슬라이드 */
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; align-items: flex-start; transition: height .2s; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; padding: 2px 18px 20px; min-width: 0; }
+  h1 { display: none; }
+  h2 { margin: 0; padding: 14px 0 8px; font-size: 15px; color: var(--navy); border-bottom: 1px solid var(--line); }
+  .slide h2 { display: none; }  /* 탭 이름과 겹쳐서 숨김(2026-12-01). 스크립트가 안 돌면 세로 페이지에서 그대로 보임 */
+  .card { padding: 13px 0; border-bottom: 1px solid var(--row); }
+  .card:last-child { border-bottom: 0; }
+  .card p { margin: 0; }
+  .lv { display: none; }
+  .lv.adv { display: inline-block; font-size: 11px; background: var(--navy); color: #fff; border-radius: 3px; padding: 0 7px; margin-bottom: 4px; }
+  .en { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.15px; }
+  .en em { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+  .ko { font-size: 14px; color: var(--sub); margin-top: 3px !important; }
+  .tip { font-size: 13px; color: var(--sub); margin-top: 7px !important; padding-left: 10px; border-left: 2px solid var(--row); }
+  .dialog p { font-size: 16px; margin: 6px 0 !important; }
+  .dialog b { color: var(--navy); margin-right: 4px; }
+  .dialog + .ko { margin-top: 12px !important; line-height: 1.75; padding: 10px 12px; background: var(--bg); border-radius: 4px; }
+  .diary .en { font-size: 16px; font-weight: 400; line-height: 1.7; }
+  .diary .ko { margin-top: 10px !important; line-height: 1.7; }
+
+  /* 뜻 가리기: 뜻·해석을 흐리게, 누르면 보임 */
+  .quiz .card .ko:not(.show), .quiz .dialog + .ko:not(.show) { color: transparent; background: var(--row); border-radius: 4px; cursor: pointer; user-select: none; }
+
+  /* 아래 이동 */
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 24px; border-top: 1px solid var(--row); }
+  .nav button { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+  .nav button:disabled { color: #CBD5E1; cursor: default; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--navy); width: 18px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main id="m">
+<h1>매일 영어 · 12/4 (금)</h1>
+<p class="meta">업무: 내년도 운임 입찰 응찰 · 일과: 오후 업무·회의</p>
+
+<h2>업무 영어</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">When's the <em>tender deadline</em>?</p>
+  <p class="ko">입찰 마감일이 언제인가요?</p>
+  <p class="tip">Tip: tender는 '입찰'입니다. RFQ(견적 요청), bid(응찰)도 같은 자리에서 자주 쓰입니다. "When is the submission due?"로 바꿔 말해도 됩니다.</p>
+</div>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">Which <em>lanes</em> are included in the tender?</p>
+  <p class="ko">이번 입찰에는 어떤 구간이 포함되나요?</p>
+  <p class="tip">Tip: lane은 출발지–도착지 운송 구간을 뜻하는 물류 용어입니다. route보다 입찰·견적 맥락에서 더 흔히 씁니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">We've really <em>sharpened our pencils</em> on this one, so we're hoping our rates will <em>make the shortlist</em>.</p>
+  <p class="ko">이번 건은 가격을 최대한 낮춰 잡았으니, 저희 운임이 최종 후보에 오르길 기대합니다.</p>
+  <p class="tip">Tip: sharpen one's pencil은 '가격을 최대한 깎아 다시 계산하다'라는 비즈니스 관용구입니다. make the shortlist는 '최종 후보에 들다'입니다.</p>
+</div>
+
+<h2>미니 대화</h2>
+<div class="card">
+  <div class="dialog">
+    <p><b>A:</b> We're planning to send out the RFQ for next year's air freight next week.</p>
+    <p><b>B:</b> Great, we'd love to take part. When's the tender deadline?</p>
+    <p><b>A:</b> The end of the month. We'll need your rates by then.</p>
+    <p><b>B:</b> Got it. Which lanes are included in the tender?</p>
+    <p><b>A:</b> Mainly the Asia routes, but there are a few long-haul lanes as well.</p>
+    <p><b>B:</b> Perfect. We'll put together a competitive offer.</p>
+  </div>
+  <p class="ko">A: 다음 주에 내년도 항공화물 견적 요청서를 보낼 예정입니다.<br>B: 좋습니다, 꼭 참여하고 싶네요. 입찰 마감일이 언제인가요?<br>A: 이달 말입니다. 그때까지 운임을 주셔야 해요.<br>B: 알겠습니다. 이번 입찰에는 어떤 구간이 포함되나요?<br>A: 주로 아시아 노선이고, 장거리 구간도 몇 개 있습니다.<br>B: 좋습니다. 경쟁력 있는 제안을 준비하겠습니다.</p>
+</div>
+
+<h2>일상 영어</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en"><em>Any plans</em> for the weekend?</p>
+  <p class="ko">주말에 뭐 할 계획 있어요?</p>
+  <p class="tip">Tip: 금요일 오후 인사로 딱 좋은 말입니다. "Do you have any plans~"에서 앞부분을 줄인 구어체입니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">That sounds like a <em>win-win</em>.</p>
+  <p class="ko">양쪽 다 이득인 것 같네요.</p>
+  <p class="tip">Tip: 서로에게 좋은 제안을 받았을 때 맞장구치는 표현입니다. "That works for both of us."로 바꿔 말할 수 있습니다.</p>
+</div>
+
+<h2>하루 일과 표현</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">I hit an <em>afternoon slump</em> around three.</p>
+  <p class="ko">3시쯤 오후 슬럼프가 왔다.</p>
+  <p class="tip">Tip: slump는 기운·의욕이 뚝 떨어지는 상태입니다. "I hit a wall."도 비슷하게 씁니다.</p>
+</div>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">I felt more <em>focused</em> after a quick snack.</p>
+  <p class="ko">간식을 조금 먹고 나니 집중이 더 잘됐다.</p>
+  <p class="tip">Tip: focused는 '집중된 상태'를 나타내는 형용사입니다. 반대로 "I was all over the place."는 '정신이 없었다'입니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">I <em>buckled down</em> and wrapped up the proposal before the deadline.</p>
+  <p class="ko">마음 잡고 집중해서 마감 전에 제안서를 끝냈다.</p>
+  <p class="tip">Tip: buckle down은 '본격적으로 마음먹고 일에 매달리다'라는 구동사입니다. knuckle down도 같은 뜻으로 씁니다.</p>
+</div>
+
+<h2>미니 일기</h2>
+<div class="card">
+  <p class="en">I hit an afternoon slump around three. Luckily, I felt more focused after a quick snack. With the deadline looming, I buckled down and wrapped up the proposal before the deadline. It was a long day, but I was proud of what I got done.</p>
+  <p class="ko">3시쯤 오후 슬럼프가 왔다. 다행히 간식을 조금 먹고 나니 집중이 더 잘됐다. 마감이 다가와서 마음 잡고 집중해 마감 전에 제안서를 끝냈다. 긴 하루였지만 해낸 일이 뿌듯했다.</p>
+</div>
+
+</main>
+<script>
+(function () {
+  var m = document.getElementById('m');
+  var h1 = m.querySelector('h1'), meta = m.querySelector('.meta');
+  // 머리 띠: Daily English + 날짜(본문 h1 의 "M/D (요일)")
+  var d = h1 ? (h1.textContent.match(/(\d{1,2}\/\d{1,2})\s*(\([^)]*\))?/) || []) : [];
+  var hd = document.createElement('div'); hd.className = 'hd';
+  hd.innerHTML = '<b>Daily English</b><span>' + (d[1] || '') + (d[2] || '') + '</span>';
+  m.insertBefore(hd, m.firstChild);
+  // 주제 줄: "업무: A · 일과: B" → 굵은 라벨
+  if (meta) {
+    meta.innerHTML = meta.textContent.split('·').map(function (s) {
+      var p = s.split(':'); return p.length > 1 ? '<b>' + p[0].trim() + '</b>' + p.slice(1).join(':').trim() : s.trim();
+    }).join('<i>·</i>');
+  }
+  m.querySelectorAll('.lv').forEach(function (e) { if (e.textContent.trim() === '고급') e.classList.add('adv'); });
+
+  // h2 단위로 슬라이드 묶기
+  var hs = Array.prototype.slice.call(m.querySelectorAll('h2'));
+  if (hs.length < 2) return;
+  var track = document.createElement('div'); track.className = 'track';
+  var names = [];
+  hs.forEach(function (h, i) {
+    var s = document.createElement('section'); s.className = 'slide' + (i === hs.length - 1 ? ' diary' : '');
+    names.push(h.textContent.trim());
+    var n = h.nextSibling; s.appendChild(h);
+    while (n && n.nodeName !== 'H2') { var nx = n.nextSibling; s.appendChild(n); n = nx; }
+    track.appendChild(s);
+  });
+  var bar = document.createElement('div'); bar.className = 'bar';
+  bar.innerHTML = '<div class="tabs">' + names.map(function (t, i) { return '<button data-i="' + i + '">' + t + '</button>'; }).join('') +
+    '</div><div class="tools"><span id="pg"></span><label><input type="checkbox" id="qz">뜻 가리기</label></div>';
+  var nav = document.createElement('div'); nav.className = 'nav';
+  nav.innerHTML = '<button id="pv">← 이전</button><div class="dots">' + names.map(function () { return '<i></i>'; }).join('') + '</div><button id="nx">다음 →</button>';
+  m.appendChild(bar); m.appendChild(track); m.appendChild(nav);
+
+  var tabs = bar.querySelectorAll('.tabs button'), dots = nav.querySelectorAll('.dots i'), cur = -1;
+  function fit() { var s = track.children[cur]; if (s) track.style.height = s.scrollHeight + 'px'; }
+  function mark(i) {
+    if (i === cur) return; cur = i;
+    tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    dots.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+    document.getElementById('pg').textContent = (i + 1) + ' / ' + names.length;
+    document.getElementById('pv').disabled = i === 0;
+    document.getElementById('nx').disabled = i === names.length - 1;
+    fit();
+  }
+  function go(i, smooth) {
+    i = Math.max(0, Math.min(names.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' });
+    mark(i);
+    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView();
+  }
+  track.addEventListener('scroll', function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, { passive: true });
+  tabs.forEach(function (b) { b.onclick = function () { go(+b.dataset.i); }; });
+  document.getElementById('pv').onclick = function () { go(cur - 1); };
+  document.getElementById('nx').onclick = function () { go(cur + 1); };
+  window.addEventListener('resize', function () { go(cur, false); });
+
+  // 뜻 가리기: 켜면 뜻·해석이 가려지고, 누르면 하나씩 보임
+  document.getElementById('qz').onchange = function () {
+    m.classList.toggle('quiz', this.checked);
+    m.querySelectorAll('.ko.show').forEach(function (e) { e.classList.remove('show'); });
+  };
+  m.addEventListener('click', function (e) {
+    var k = e.target.closest && e.target.closest('.ko');
+    if (k && m.classList.contains('quiz')) k.classList.toggle('show');
+  });
+
+  var q = +(new URLSearchParams(location.search).get('s') || 1) - 1;
+  mark(0); go(q, false);
+})();
+</script>
+</body>
+</html>
