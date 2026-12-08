@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>화물뉴스 12/8</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #ffffff; --text: #1c1e21; --sub: #5f6670; --line: #e3e6ea; --accent: #2457d6; --tag: #eef2fd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171a; --card: #1f2226; --text: #eceef1; --sub: #a3aab4; --line: #30343a; --accent: #8fb0ff; --tag: #283352; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 48px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .meta { color: var(--sub); font-size: 14px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+  .card h3 { font-size: 16px; margin: 0 0 6px; }
+  .card p { margin: 6px 0; }
+  .lv { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--tag);
+    border-radius: 6px; padding: 1px 8px; margin-bottom: 6px; }
+  .en { font-size: 17px; font-weight: 600; margin: 2px 0; }
+  .ko { margin: 2px 0; }
+  .tip, .src { color: var(--sub); font-size: 14px; margin: 6px 0 0; }
+  .dialog { border-left: 3px solid var(--line); padding-left: 12px; margin: 8px 0 0; font-size: 15px; }
+  .dialog p { margin: 4px 0; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<style>
+  /* 화물뉴스 카드뉴스 스타일 (Cargo News Brief v9, 2026-12-01 확정)
+     예약 작업 cargo-news-kakao 가 이 파일 내용을 그대로 body-cargo.html 맨 앞 style 블록 안에 붙인다. 고칠 때는 이 파일만 고친다.
+     한 장씩 넘기기(휴대폰·컴퓨터) · 크림 바탕 + 트리니티 테마 계열 · 큰 숫자는 기사에 수치가 있을 때만 */
+  :root { color-scheme: light; --bg:#F5F0EA; --card:#FFFDFB; --text:#4A453F; --sub:#8E8880; --line:#E7DFD5;
+    --up:#C8372D; --dn:#2F6FB2; --accent:#4A453F; --tag:#F7F7F7; --rose:#B0685A;
+    --kr:#7A6A8E; --kr-bg:#F0EDF4; --am:#B0685A; --am-bg:#F7ECE8; --eu:#6F7F64; --eu-bg:#EEF1EA;
+    --sa:#B4874E; --sa-bg:#F7EFE4; --gl:#7D766E; --gl-bg:#F1EEEA; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#F5F0EA; --card:#FFFDFB; --text:#4A453F; --sub:#8E8880; --line:#E7DFD5; --accent:#4A453F; --tag:#F7F7F7; } }
+  body { font-size:18px; font-variant-numeric: tabular-nums; }
+
+  /* 카드 묶음: 한 장씩 가로로 넘김 */
+  .deck { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scroll-behavior:smooth;
+    margin:0 -16px; padding:2px 16px 14px; scroll-padding:0 16px; scrollbar-width:none; }
+  .deck::-webkit-scrollbar { display:none; }
+  .cd { flex:0 0 88%; max-width:520px; scroll-snap-align:start; scroll-margin-top:16px; background:var(--card); border-radius:20px; border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(74,69,63,.06); display:flex; flex-direction:column; min-height:560px; overflow:hidden; }
+  @media (min-width: 760px) { .deck { margin:0; padding:2px 0 14px; scroll-padding:0; } }
+
+  /* 넘기기 표시: 점(누르면 그 카드로) + 컴퓨터용 ‹ › */
+  .nav { display:flex; align-items:center; justify-content:center; gap:14px; padding:4px 0 14px; }
+  .dots { display:flex; gap:6px; align-items:center; }
+  .dots a { display:block; width:7px; height:7px; border-radius:50%; background:#DCD3C8; }
+  .dots a.on { background:var(--text); width:18px; border-radius:4px; }
+  .ar { display:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:#fff;
+    color:var(--text); text-decoration:none; font-size:20px; line-height:31px; text-align:center; font-weight:700; }
+  .ar:hover { background:var(--text); color:#fff; border-color:var(--text); }
+  .ar.off { visibility:hidden; }
+  @media (hover:hover) and (pointer:fine) { .ar { display:block; } .cv-s .tch { display:none; } }
+  @media not all and (hover:hover) { .cv-s .ms { display:none; } }
+  .up { color:var(--up); } .dn { color:var(--dn); }
+
+  /* 지역 색 (카드·표지 목록 공통) */
+  .kr { --rc:var(--kr); --rbg:var(--kr-bg); } .am { --rc:var(--am); --rbg:var(--am-bg); } .eu { --rc:var(--eu); --rbg:var(--eu-bg); }
+  .sa { --rc:var(--sa); --rbg:var(--sa-bg); } .gl { --rc:var(--gl); --rbg:var(--gl-bg); }
+
+  /* 표지: 큰 제목형(고정 지표 없음) */
+  .cover { background:#FBF4EE; }
+  .cv { padding:26px 22px 8px; flex:1; display:flex; flex-direction:column; }
+  .cv-top { display:flex; justify-content:space-between; align-items:center; }
+  .cv-k { font-size:14px; font-weight:800; color:var(--rose); letter-spacing:.3px; }
+  .cv-d { font-size:13px; color:var(--sub); }
+  .cv-bar { width:44px; height:5px; border-radius:3px; background:var(--rose); margin:30px 0 16px; }
+  .cv-h { font-size:31px; font-weight:800; line-height:1.3; letter-spacing:-.8px; margin:0; }
+  .cv-h em { font-style:normal; color:var(--rose); }
+  .cv-l { list-style:none; padding:0; margin:auto 0 0; padding-top:22px; }
+  .cv-l li { display:flex; gap:10px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:16px; font-weight:600; line-height:1.4; }
+  .cv-l li i { font-style:normal; font-size:12px; font-weight:700; color:#fff; background:var(--rc); border-radius:4px; padding:0 6px; line-height:18px; white-space:nowrap; min-width:46px; text-align:center; }
+  .cv-s { font-size:14px; color:var(--sub); margin:12px 0 0; }
+
+  /* 지역 카드 */
+  .rb { padding:20px 22px 0; display:flex; align-items:center; gap:10px; }
+  .rb i { width:12px; height:12px; border-radius:50%; background:var(--rc); }
+  .rb b { font-size:22px; font-weight:800; letter-spacing:-.4px; }
+  .rb span { margin-left:auto; font-size:13px; color:var(--sub); }
+  .rbody { padding:14px 22px 6px; flex:1; display:flex; flex-direction:column; }
+  .hero { background:var(--rbg); border-radius:16px; padding:18px 18px 16px; }
+  .big { font-size:50px; font-weight:800; letter-spacing:-1.5px; line-height:1; }
+  .big.nt { color:var(--rc); }
+  .big-l { font-size:15px; color:var(--sub); margin-top:6px; line-height:1.4; }
+  /* 기사에 수치가 없을 때: 제목이 주인공 */
+  .hero.nonum h3 { font-size:25px; font-weight:800; margin:0; line-height:1.35; letter-spacing:-.3px; }
+  .hero.nonum .big-l { margin-top:8px; }
+  .pts { list-style:none; padding:0; margin:12px 0 0; }
+  .pts li { position:relative; padding:9px 0 9px 18px; font-size:17px; font-weight:600; line-height:1.45; border-top:1px solid var(--line); }
+  .pts li:first-child { border-top:0; }
+  .pts li::before { content:""; position:absolute; left:2px; top:18px; width:7px; height:7px; border-radius:50%; background:var(--rc); }
+  .so { margin-top:auto; border-left:4px solid var(--rc); padding:4px 0 4px 12px; font-size:16px; font-weight:700; line-height:1.45; }
+  .so small { display:block; font-size:12px; font-weight:700; color:var(--rc); }
+  .lk { display:flex; flex-wrap:wrap; gap:6px 14px; padding:14px 22px 4px; }
+  .lk a { font-size:13px; font-weight:700; color:var(--rc); text-decoration:none; }
+  .lk a::after { content:" ›"; }
+</style>
+
+<div class="deck">
+
+<section class="cd cover" id="c1">
+  <div class="cv">
+    <div class="cv-top"><span class="cv-k">항공화물 뉴스</span><span class="cv-d">12/8(화) · 기사 12/4~12/8</span></div>
+    <div class="cv-bar"></div>
+    <p class="cv-h">미주행 운임 <em>강세</em>,<br>대서양 공급은 축소</p>
+    <ul class="cv-l">
+      <li class="kr"><i>한국·인천</i>인천–삿포로 신규 취항, 탑승률 98.5%</li>
+      <li class="am"><i>미주</i>아시아→미국 운임 <b class="up">▲37%</b></li>
+      <li class="eu"><i>유럽</i>유럽발 현물운임 <b class="up">▲6%</b></li>
+      <li class="sa"><i>동남아·아태</i>캐세이카고 홍콩–우한 A330F 취항</li>
+    </ul>
+    <p class="cv-s"><span class="tch">옆으로 넘겨 보기 →</span><span class="ms">› 를 누르면 다음 카드</span></p>
+  </div>
+  <nav class="nav"><a class="ar off" href="#c0" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" class="on" aria-label="1번 카드"></a><a href="#c2" aria-label="2번 카드"></a><a href="#c3" aria-label="3번 카드"></a><a href="#c4" aria-label="4번 카드"></a><a href="#c5" aria-label="5번 카드"></a></span><a class="ar" href="#c2" aria-label="다음 카드">›</a></nav>
+</section>
+
+<section class="cd kr" id="c2">
+  <div class="rb"><i></i><b>한국·인천</b><span>2건</span></div>
+  <div class="rbody">
+    <div class="hero nonum"><h3>에어프레미아 인천–삿포로 신규 취항</h3><div class="big-l">12/2 첫 정기편, 탑승률 98.5%, B787-9(300석 이상)</div></div>
+    <ul class="pts"><li>인천 출발 일본 노선 확장 흐름</li><li>맥스카고서비스, 인천공항 A3 물류단지 이전(12/6 완료)</li></ul>
+    <div class="so"><small>시사점</small>신규 노선의 기재 좌석 변화는 벨리 공급 참고 지표</div>
+  </div>
+  <div class="lk"><a href="https://www.ksg.co.kr/news/main_newsView.jsp?pNum=148657">코리아쉬핑가제트 12.04</a><a href="https://www.cargopress.co.kr/korean/news_view.php?nd=7762">카고프레스 12.04 전후</a></div>
+  <nav class="nav"><a class="ar" href="#c1" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" aria-label="1번 카드"></a><a href="#c2" class="on" aria-label="2번 카드"></a><a href="#c3" aria-label="3번 카드"></a><a href="#c4" aria-label="4번 카드"></a><a href="#c5" aria-label="5번 카드"></a></span><a class="ar" href="#c3" aria-label="다음 카드">›</a></nav>
+</section>
+
+<section class="cd am" id="c3">
+  <div class="rb"><i></i><b>미주</b><span>2건</span></div>
+  <div class="rbody">
+    <div class="hero"><div class="big up">▲37%</div><div class="big-l">아시아→미국 현물운임 전년 대비 · WorldACD 47주차(11/16~22), 주간 보합 $7.85/kg</div></div>
+    <ul class="pts"><li>유럽→북미 서향 운임 15%↑, 6주 연속 상승</li><li>11월 세계 물동량 증가율 3%로 둔화(Xeneta)</li></ul>
+    <div class="so"><small>시사점</small>연말 수요 집중 속 미주행 공간 확보 경쟁 지속</div>
+  </div>
+  <div class="lk"><a href="https://www.stattimes.com/air-cargo/transatlantic-and-asia-us-lanes-drive-air-cargo-rate-surge-12853433">StatTimes</a><a href="https://www.stattimes.com/air-cargo/xeneta-sees-air-freight-demand-cooling-ahead-of-2027-12872602">StatTimes 12.07</a></div>
+  <nav class="nav"><a class="ar" href="#c2" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" aria-label="1번 카드"></a><a href="#c2" aria-label="2번 카드"></a><a href="#c3" class="on" aria-label="3번 카드"></a><a href="#c4" aria-label="4번 카드"></a><a href="#c5" aria-label="5번 카드"></a></span><a class="ar" href="#c4" aria-label="다음 카드">›</a></nav>
+</section>
+
+<section class="cd eu" id="c4">
+  <div class="rb"><i></i><b>유럽</b><span>2건</span></div>
+  <div class="rbody">
+    <div class="hero"><div class="big up">▲6%</div><div class="big-l">유럽발 현물운임 전주 대비 · WorldACD 47주차, $3.62/kg</div></div>
+    <ul class="pts"><li>겨울 스케줄(10/26) 대서양 공급 약 15% 축소 반영</li><li>이집트항공 카이로–카디프 화물기 신규 운항(12/7 보도)</li></ul>
+    <div class="so"><small>시사점</small>유럽 출발 운임 상승, 아시아 경유 수요 변수 주시</div>
+  </div>
+  <div class="lk"><a href="https://www.stattimes.com/air-cargo/transatlantic-and-asia-us-lanes-drive-air-cargo-rate-surge-12853433">StatTimes</a><a href="https://www.stattimes.com/air-cargo/egyptair-cargo-launches-cairocardiff-freighter-service-12873138">StatTimes 12.07</a></div>
+  <nav class="nav"><a class="ar" href="#c3" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" aria-label="1번 카드"></a><a href="#c2" aria-label="2번 카드"></a><a href="#c3" aria-label="3번 카드"></a><a href="#c4" class="on" aria-label="4번 카드"></a><a href="#c5" aria-label="5번 카드"></a></span><a class="ar" href="#c5" aria-label="다음 카드">›</a></nav>
+</section>
+
+<section class="cd sa" id="c5">
+  <div class="rb"><i></i><b>동남아 · 아태</b><span>1건</span></div>
+  <div class="rbody">
+    <div class="hero nonum"><h3>캐세이카고, 홍콩–우한 A330F 정기 화물기 취항</h3><div class="big-l">12/2 개시 · 주 2회 운항</div></div>
+    <ul class="pts"><li>A330F 기재로 중국 내륙 화물 노선 확장</li><li>홍콩 허브 기반 아시아 내 화물 연결 강화</li></ul>
+    <div class="so"><small>시사점</small>중국 내륙 노선 증편, 아시아 화물 공급 경쟁 변수</div>
+  </div>
+  <div class="lk"><a href="https://www.cargopress.co.kr/korean/news_view.php?nd=7768">카고프레스 12.04 전후</a></div>
+  <nav class="nav"><a class="ar" href="#c4" aria-label="이전 카드">‹</a><span class="dots"><a href="#c1" aria-label="1번 카드"></a><a href="#c2" aria-label="2번 카드"></a><a href="#c3" aria-label="3번 카드"></a><a href="#c4" aria-label="4번 카드"></a><a href="#c5" class="on" aria-label="5번 카드"></a></span><a class="ar off" href="#c6" aria-label="다음 카드">›</a></nav>
+</section>
+
+</div>
+
+</main>
+</body>
+</html>
