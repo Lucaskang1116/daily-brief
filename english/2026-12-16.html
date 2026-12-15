@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>매일 영어 12/16</title>
+<!-- 매일 영어 가로 넘김 페이지 틀(2026-12-01 적용, post-pending.ps1 이 영어 게시에 사용).
+     본문(body-english.html) 구조는 그대로 두고, 아래 스크립트가 <h2> 단위로 슬라이드를 만든다.
+     스크립트가 돌지 않으면 세로로 이어진 페이지로 보인다. ?s=3 처럼 주면 3번째 슬라이드로 연다(미리보기용). -->
+<style>
+  :root { --navy: #1F3A5F; --text: #1F2933; --sub: #6B7280; --line: #CBD5E1; --row: #E2E8F0; --tint: #EEF2F7; --mark: #AFC6E4; --bg: #F5F6F8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body { color: var(--text); font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 0 1px var(--row); }
+  em { font-style: normal; }
+
+  /* 머리 띠·주제 줄(카드와 같게) */
+  .hd { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .hd b { font-size: 20px; letter-spacing: -.2px; }
+  .hd span { font-size: 13px; opacity: .9; }
+  .meta { margin: 0; background: var(--tint); color: var(--navy); font-size: 14px; padding: 9px 18px; border-bottom: 1px solid var(--line); }
+  .meta b { margin-right: 5px; } .meta i { font-style: normal; color: #94A3B8; margin: 0 8px; }
+
+  /* 탭·뜻 가리기 */
+  .bar { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 10px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 0 0 auto; border: 0; background: none; font: inherit; font-size: 14px; color: var(--sub); padding: 11px 8px 9px; border-bottom: 2px solid transparent; cursor: pointer; }
+  .tabs button.on { color: var(--navy); font-weight: 700; border-bottom-color: var(--navy); }
+  .tools { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px; font-size: 12px; color: var(--sub); background: var(--bg); }
+  .tools label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  /* 슬라이드 */
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; align-items: flex-start; transition: height .2s; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; padding: 2px 18px 20px; min-width: 0; }
+  h1 { display: none; }
+  h2 { margin: 0; padding: 14px 0 8px; font-size: 15px; color: var(--navy); border-bottom: 1px solid var(--line); }
+  .slide h2 { display: none; }  /* 탭 이름과 겹쳐서 숨김(2026-12-01). 스크립트가 안 돌면 세로 페이지에서 그대로 보임 */
+  .card { padding: 13px 0; border-bottom: 1px solid var(--row); }
+  .card:last-child { border-bottom: 0; }
+  .card p { margin: 0; }
+  .lv { display: none; }
+  .lv.adv { display: inline-block; font-size: 11px; background: var(--navy); color: #fff; border-radius: 3px; padding: 0 7px; margin-bottom: 4px; }
+  .en { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.15px; }
+  .en em { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+  .ko { font-size: 14px; color: var(--sub); margin-top: 3px !important; }
+  .tip { font-size: 13px; color: var(--sub); margin-top: 7px !important; padding-left: 10px; border-left: 2px solid var(--row); }
+  .dialog p { font-size: 16px; margin: 6px 0 !important; }
+  .dialog b { color: var(--navy); margin-right: 4px; }
+  .dialog + .ko { margin-top: 12px !important; line-height: 1.75; padding: 10px 12px; background: var(--bg); border-radius: 4px; }
+  .diary .en { font-size: 16px; font-weight: 400; line-height: 1.7; }
+  .diary .ko { margin-top: 10px !important; line-height: 1.7; }
+
+  /* 뜻 가리기: 뜻·해석을 흐리게, 누르면 보임 */
+  .quiz .card .ko:not(.show), .quiz .dialog + .ko:not(.show) { color: transparent; background: var(--row); border-radius: 4px; cursor: pointer; user-select: none; }
+
+  /* 아래 이동 */
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 24px; border-top: 1px solid var(--row); }
+  .nav button { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+  .nav button:disabled { color: #CBD5E1; cursor: default; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--navy); width: 18px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main id="m">
+<h1>매일 영어 · 12/16 (수)</h1>
+<p class="meta">업무: 폭설 운항 지연 대응 · 일과: 저녁 식사·집안일</p>
+
+<h2>업무 영어</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">Are flights <em>still operating</em> in this snow?</p>
+  <p class="ko">이 눈에도 항공편이 계속 운항하고 있나요?</p>
+  <p class="tip">Tip: operate는 항공편이 "운항하다"라는 뜻으로 업무에서 자주 씁니다. 편하게 말할 때는 Are flights still running?도 좋습니다.</p>
+</div>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">We're <em>expecting delays</em> because of the weather.</p>
+  <p class="ko">날씨 때문에 지연이 예상됩니다.</p>
+  <p class="tip">Tip: 이메일에서는 because of 대신 due to를 쓰면 조금 더 격식 있게 들립니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">Things are still <em>touch and go</em>, so we'd rather <em>err on the side of caution</em> and hold the cargo until the runway reopens.</p>
+  <p class="ko">아직 상황을 장담하기 어려워서, 활주로가 다시 열릴 때까지 화물을 보류하며 신중하게 가려고 합니다.</p>
+  <p class="tip">Tip: touch and go는 "결과를 장담할 수 없는 아슬아슬한 상태", err on the side of caution은 "지나치다 싶더라도 조심하는 쪽을 택하다"입니다.</p>
+</div>
+
+<h2>미니 대화</h2>
+<div class="card">
+  <div class="dialog">
+    <p><b>A:</b> Are flights still operating in this snow?</p>
+    <p><b>B:</b> Some are, but we're expecting delays because of the weather.</p>
+    <p><b>A:</b> What about our shipment for tonight?</p>
+    <p><b>B:</b> Things are still touch and go, so we'd rather err on the side of caution and hold the cargo until the runway reopens.</p>
+    <p><b>A:</b> Understood. Please let me know as soon as you have a new departure time.</p>
+  </div>
+  <p class="ko">A: 이 눈에도 항공편이 계속 운항하고 있나요?<br>B: 일부는 운항하지만, 날씨 때문에 지연이 예상됩니다.<br>A: 오늘 밤에 나갈 저희 화물은 어떻게 되나요?<br>B: 아직 상황을 장담하기 어려워서, 활주로가 다시 열릴 때까지 화물을 보류하며 신중하게 가려고 합니다.<br>A: 알겠습니다. 새 출발 시간이 나오는 대로 알려 주세요.</p>
+</div>
+
+<h2>일상 영어</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">Did you <em>get home okay</em>?</p>
+  <p class="ko">집에 잘 들어갔어요?</p>
+  <p class="tip">Tip: 모임이 끝난 뒤나 날씨가 나쁜 날 안부 문자로 쓰기 좋습니다. okay 대신 safe나 all right도 씁니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">It <em>cost me an arm and a leg</em>.</p>
+  <p class="ko">돈이 엄청나게 들었어요.</p>
+  <p class="tip">Tip: 값이 지나치게 비쌌다는 뜻의 관용 표현입니다. cost는 과거형도 cost입니다. 비슷한 말: It cost a fortune.</p>
+</div>
+
+<h2>하루 일과 표현</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">I <em>warmed up with</em> a bowl of dumpling soup.</p>
+  <p class="ko">만둣국 한 그릇으로 몸을 녹였다.</p>
+  <p class="tip">Tip: warm up with ~는 "~로 몸을 녹이다"입니다. with 뒤에 a cup of tea처럼 따뜻한 음식이나 음료를 넣어 보세요.</p>
+</div>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">I <em>felt cozy</em> watching the snow from the kitchen window.</p>
+  <p class="ko">부엌 창문으로 눈을 바라보니 아늑한 기분이 들었다.</p>
+  <p class="tip">Tip: cozy는 따뜻하고 편안한 느낌을 말합니다. 영국식 철자는 cosy입니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">I <em>gave the kitchen a once-over</em> before settling down on the couch.</p>
+  <p class="ko">소파에 편히 앉기 전에 부엌을 한번 쓱 치웠다.</p>
+  <p class="tip">Tip: give ~ a once-over는 "대충 한번 훑어보다, 쓱 청소하다"입니다. 꼼꼼한 청소는 give ~ a deep clean이라고 합니다.</p>
+</div>
+
+<h2>미니 일기</h2>
+<div class="card">
+  <p class="en">It snowed all evening, so I stayed in and warmed up with a bowl of dumpling soup. I felt cozy watching the snow from the kitchen window. After dinner, I gave the kitchen a once-over before settling down on the couch. It was a simple evening, but it was just what I needed.</p>
+  <p class="ko">저녁 내내 눈이 와서 집에 머물며 만둣국 한 그릇으로 몸을 녹였다. 부엌 창문으로 눈을 바라보니 아늑한 기분이 들었다. 저녁을 먹고 부엌을 한번 쓱 치운 뒤 소파에 편히 앉았다. 소박한 저녁이었지만 내게 꼭 필요한 시간이었다.</p>
+</div>
+
+</main>
+<script>
+(function () {
+  var m = document.getElementById('m');
+  var h1 = m.querySelector('h1'), meta = m.querySelector('.meta');
+  // 머리 띠: Daily English + 날짜(본문 h1 의 "M/D (요일)")
+  var d = h1 ? (h1.textContent.match(/(\d{1,2}\/\d{1,2})\s*(\([^)]*\))?/) || []) : [];
+  var hd = document.createElement('div'); hd.className = 'hd';
+  hd.innerHTML = '<b>Daily English</b><span>' + (d[1] || '') + (d[2] || '') + '</span>';
+  m.insertBefore(hd, m.firstChild);
+  // 주제 줄: "업무: A · 일과: B" → 굵은 라벨
+  if (meta) {
+    meta.innerHTML = meta.textContent.split('·').map(function (s) {
+      var p = s.split(':'); return p.length > 1 ? '<b>' + p[0].trim() + '</b>' + p.slice(1).join(':').trim() : s.trim();
+    }).join('<i>·</i>');
+  }
+  m.querySelectorAll('.lv').forEach(function (e) { if (e.textContent.trim() === '고급') e.classList.add('adv'); });
+
+  // h2 단위로 슬라이드 묶기
+  var hs = Array.prototype.slice.call(m.querySelectorAll('h2'));
+  if (hs.length < 2) return;
+  var track = document.createElement('div'); track.className = 'track';
+  var names = [];
+  hs.forEach(function (h, i) {
+    var s = document.createElement('section'); s.className = 'slide' + (i === hs.length - 1 ? ' diary' : '');
+    names.push(h.textContent.trim());
+    var n = h.nextSibling; s.appendChild(h);
+    while (n && n.nodeName !== 'H2') { var nx = n.nextSibling; s.appendChild(n); n = nx; }
+    track.appendChild(s);
+  });
+  var bar = document.createElement('div'); bar.className = 'bar';
+  bar.innerHTML = '<div class="tabs">' + names.map(function (t, i) { return '<button data-i="' + i + '">' + t + '</button>'; }).join('') +
+    '</div><div class="tools"><span id="pg"></span><label><input type="checkbox" id="qz">뜻 가리기</label></div>';
+  var nav = document.createElement('div'); nav.className = 'nav';
+  nav.innerHTML = '<button id="pv">← 이전</button><div class="dots">' + names.map(function () { return '<i></i>'; }).join('') + '</div><button id="nx">다음 →</button>';
+  m.appendChild(bar); m.appendChild(track); m.appendChild(nav);
+
+  var tabs = bar.querySelectorAll('.tabs button'), dots = nav.querySelectorAll('.dots i'), cur = -1;
+  function fit() { var s = track.children[cur]; if (s) track.style.height = s.scrollHeight + 'px'; }
+  function mark(i) {
+    if (i === cur) return; cur = i;
+    tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    dots.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+    document.getElementById('pg').textContent = (i + 1) + ' / ' + names.length;
+    document.getElementById('pv').disabled = i === 0;
+    document.getElementById('nx').disabled = i === names.length - 1;
+    fit();
+  }
+  function go(i, smooth) {
+    i = Math.max(0, Math.min(names.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' });
+    mark(i);
+    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView();
+  }
+  track.addEventListener('scroll', function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, { passive: true });
+  tabs.forEach(function (b) { b.onclick = function () { go(+b.dataset.i); }; });
+  document.getElementById('pv').onclick = function () { go(cur - 1); };
+  document.getElementById('nx').onclick = function () { go(cur + 1); };
+  window.addEventListener('resize', function () { go(cur, false); });
+
+  // 뜻 가리기: 켜면 뜻·해석이 가려지고, 누르면 하나씩 보임
+  document.getElementById('qz').onchange = function () {
+    m.classList.toggle('quiz', this.checked);
+    m.querySelectorAll('.ko.show').forEach(function (e) { e.classList.remove('show'); });
+  };
+  m.addEventListener('click', function (e) {
+    var k = e.target.closest && e.target.closest('.ko');
+    if (k && m.classList.contains('quiz')) k.classList.toggle('show');
+  });
+
+  var q = +(new URLSearchParams(location.search).get('s') || 1) - 1;
+  mark(0); go(q, false);
+})();
+</script>
+</body>
+</html>
