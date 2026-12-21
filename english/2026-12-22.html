@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>매일 영어 12/22</title>
+<!-- 매일 영어 가로 넘김 페이지 틀(2026-12-01 적용, post-pending.ps1 이 영어 게시에 사용).
+     본문(body-english.html) 구조는 그대로 두고, 아래 스크립트가 <h2> 단위로 슬라이드를 만든다.
+     스크립트가 돌지 않으면 세로로 이어진 페이지로 보인다. ?s=3 처럼 주면 3번째 슬라이드로 연다(미리보기용). -->
+<style>
+  :root { --navy: #1F3A5F; --text: #1F2933; --sub: #6B7280; --line: #CBD5E1; --row: #E2E8F0; --tint: #EEF2F7; --mark: #AFC6E4; --bg: #F5F6F8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body { color: var(--text); font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 0 1px var(--row); }
+  em { font-style: normal; }
+
+  /* 머리 띠·주제 줄(카드와 같게) */
+  .hd { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .hd b { font-size: 20px; letter-spacing: -.2px; }
+  .hd span { font-size: 13px; opacity: .9; }
+  .meta { margin: 0; background: var(--tint); color: var(--navy); font-size: 14px; padding: 9px 18px; border-bottom: 1px solid var(--line); }
+  .meta b { margin-right: 5px; } .meta i { font-style: normal; color: #94A3B8; margin: 0 8px; }
+
+  /* 탭·뜻 가리기 */
+  .bar { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 10px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 0 0 auto; border: 0; background: none; font: inherit; font-size: 14px; color: var(--sub); padding: 11px 8px 9px; border-bottom: 2px solid transparent; cursor: pointer; }
+  .tabs button.on { color: var(--navy); font-weight: 700; border-bottom-color: var(--navy); }
+  .tools { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px; font-size: 12px; color: var(--sub); background: var(--bg); }
+  .tools label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  /* 슬라이드 */
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; align-items: flex-start; transition: height .2s; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; padding: 2px 18px 20px; min-width: 0; }
+  h1 { display: none; }
+  h2 { margin: 0; padding: 14px 0 8px; font-size: 15px; color: var(--navy); border-bottom: 1px solid var(--line); }
+  .slide h2 { display: none; }  /* 탭 이름과 겹쳐서 숨김(2026-12-01). 스크립트가 안 돌면 세로 페이지에서 그대로 보임 */
+  .card { padding: 13px 0; border-bottom: 1px solid var(--row); }
+  .card:last-child { border-bottom: 0; }
+  .card p { margin: 0; }
+  .lv { display: none; }
+  .lv.adv { display: inline-block; font-size: 11px; background: var(--navy); color: #fff; border-radius: 3px; padding: 0 7px; margin-bottom: 4px; }
+  .en { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.15px; }
+  .en em { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+  .ko { font-size: 14px; color: var(--sub); margin-top: 3px !important; }
+  .tip { font-size: 13px; color: var(--sub); margin-top: 7px !important; padding-left: 10px; border-left: 2px solid var(--row); }
+  .dialog p { font-size: 16px; margin: 6px 0 !important; }
+  .dialog b { color: var(--navy); margin-right: 4px; }
+  .dialog + .ko { margin-top: 12px !important; line-height: 1.75; padding: 10px 12px; background: var(--bg); border-radius: 4px; }
+  .diary .en { font-size: 16px; font-weight: 400; line-height: 1.7; }
+  .diary .ko { margin-top: 10px !important; line-height: 1.7; }
+
+  /* 뜻 가리기: 뜻·해석을 흐리게, 누르면 보임 */
+  .quiz .card .ko:not(.show), .quiz .dialog + .ko:not(.show) { color: transparent; background: var(--row); border-radius: 4px; cursor: pointer; user-select: none; }
+
+  /* 아래 이동 */
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 24px; border-top: 1px solid var(--row); }
+  .nav button { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+  .nav button:disabled { color: #CBD5E1; cursor: default; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--navy); width: 18px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main id="m">
+<h1>매일 영어 · 12/22 (화)</h1>
+<p class="meta">업무: 대리점 교육 준비 · 일과: 오전 업무 시작</p>
+
+<h2>업무 영어</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">How many people <em>are coming</em>?</p>
+  <p class="ko">몇 분이 오시나요?</p>
+  <p class="tip">Tip: 이미 정해진 참석 일정은 현재진행형으로 묻습니다. 격식 있는 자리나 메일에서는 "How many people will be attending?"이 좋습니다.</p>
+</div>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">What topics should we <em>cover</em>?</p>
+  <p class="ko">어떤 주제를 다루면 좋을까요?</p>
+  <p class="tip">Tip: 교육이나 회의에서 주제를 "다루다"는 cover가 가장 자연스럽습니다. "talk about"보다 빠짐없이 짚는다는 느낌이 있습니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">Rather than <em>cramming everything into one day</em>, we could split the training into two sessions and leave plenty of room for <em>hands-on practice</em>.</p>
+  <p class="ko">하루에 전부 몰아넣기보다는, 교육을 두 번으로 나누고 실습 시간을 넉넉히 두면 어떨까 합니다.</p>
+  <p class="tip">Tip: "cram A into B"는 A를 B에 억지로 밀어 넣는다는 뜻입니다. "Rather than ~, we could ..."로 말하면 상대 안을 바로 반대하지 않고 대안을 낼 수 있습니다.</p>
+</div>
+
+<h2>미니 대화</h2>
+<div class="card">
+  <div class="dialog">
+    <p><b>A:</b> Thanks for hosting the training next month. How many people are coming?</p>
+    <p><b>B:</b> About fifteen, and half of them are new to cargo.</p>
+    <p><b>A:</b> Good to know. What topics should we cover?</p>
+    <p><b>B:</b> Booking, documents, and special cargo. Can we do it all in one day?</p>
+    <p><b>A:</b> Rather than cramming everything into one day, we could split the training into two sessions.</p>
+    <p><b>B:</b> That would be much easier for the new staff. Let's do that.</p>
+  </div>
+  <p class="ko">A: 다음 달 교육 장소를 마련해 주셔서 감사합니다. 몇 분이 오시나요? / B: 열다섯 명쯤이고, 절반은 화물 업무가 처음입니다. / A: 참고하겠습니다. 어떤 주제를 다루면 좋을까요? / B: 예약, 서류, 특수화물입니다. 하루에 다 할 수 있을까요? / A: 하루에 전부 몰아넣기보다는 두 번으로 나누면 어떨까 합니다. / B: 신입 직원들에게는 그편이 훨씬 수월하겠네요. 그렇게 하시죠.</p>
+</div>
+
+<h2>일상 영어</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">I'm <em>just about done</em>.</p>
+  <p class="ko">거의 다 했어요.</p>
+  <p class="tip">Tip: "just about"은 almost와 같은 뜻입니다. 누가 재촉하거나 기다릴 때 가볍게 답하기 좋습니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">I know his face, but I'm <em>drawing a blank</em> on his name.</p>
+  <p class="ko">얼굴은 아는데 이름이 도무지 생각나지 않아요.</p>
+  <p class="tip">Tip: "draw a blank"는 머릿속이 하얘져 떠오르지 않는다는 뜻입니다. 떠오르지 않는 대상은 "on + 명사"로 붙입니다.</p>
+</div>
+
+<h2>하루 일과 표현</h2>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">I <em>watered the plant</em> on my desk.</p>
+  <p class="ko">책상 위 화분에 물을 주었다.</p>
+  <p class="tip">Tip: water는 "물을 주다"라는 동사로도 씁니다. "give water to"보다 훨씬 자연스럽습니다.</p>
+</div>
+<div class="card">
+  <span class="lv">초중급</span>
+  <p class="en">I <em>felt motivated</em> after a quick chat with a coworker.</p>
+  <p class="ko">동료와 잠깐 이야기를 나누고 나니 의욕이 생겼다.</p>
+  <p class="tip">Tip: 내가 의욕을 느낄 때는 motivated, 의욕을 주는 대상에는 motivating을 씁니다.</p>
+</div>
+<div class="card">
+  <span class="lv">고급</span>
+  <p class="en">I <em>got sidetracked</em> by a flood of messages.</p>
+  <p class="ko">쏟아지는 메시지 때문에 하던 일에서 벗어나고 말았다.</p>
+  <p class="tip">Tip: "get sidetracked"는 하려던 일에서 딴 길로 샌다는 뜻입니다. 다시 집중했다면 "I got back on track."이라고 이어 말합니다.</p>
+</div>
+
+<h2>미니 일기</h2>
+<div class="card">
+  <p class="en">I got to the office early and watered the plant on my desk. I felt motivated after a quick chat with a coworker, so I opened the report I had been avoiding. Then I got sidetracked by a flood of messages. I muted my notifications and finished the first page before lunch.</p>
+  <p class="ko">사무실에 일찍 도착해 책상 위 화분에 물을 주었다. 동료와 잠깐 이야기를 나누고 나니 의욕이 생겨, 미뤄 두었던 보고서를 열었다. 그러다 쏟아지는 메시지에 정신이 팔리고 말았다. 알림을 끄고 점심 전에 첫 장을 끝냈다.</p>
+</div>
+
+</main>
+<script>
+(function () {
+  var m = document.getElementById('m');
+  var h1 = m.querySelector('h1'), meta = m.querySelector('.meta');
+  // 머리 띠: Daily English + 날짜(본문 h1 의 "M/D (요일)")
+  var d = h1 ? (h1.textContent.match(/(\d{1,2}\/\d{1,2})\s*(\([^)]*\))?/) || []) : [];
+  var hd = document.createElement('div'); hd.className = 'hd';
+  hd.innerHTML = '<b>Daily English</b><span>' + (d[1] || '') + (d[2] || '') + '</span>';
+  m.insertBefore(hd, m.firstChild);
+  // 주제 줄: "업무: A · 일과: B" → 굵은 라벨
+  if (meta) {
+    meta.innerHTML = meta.textContent.split('·').map(function (s) {
+      var p = s.split(':'); return p.length > 1 ? '<b>' + p[0].trim() + '</b>' + p.slice(1).join(':').trim() : s.trim();
+    }).join('<i>·</i>');
+  }
+  m.querySelectorAll('.lv').forEach(function (e) { if (e.textContent.trim() === '고급') e.classList.add('adv'); });
+
+  // h2 단위로 슬라이드 묶기
+  var hs = Array.prototype.slice.call(m.querySelectorAll('h2'));
+  if (hs.length < 2) return;
+  var track = document.createElement('div'); track.className = 'track';
+  var names = [];
+  hs.forEach(function (h, i) {
+    var s = document.createElement('section'); s.className = 'slide' + (i === hs.length - 1 ? ' diary' : '');
+    names.push(h.textContent.trim());
+    var n = h.nextSibling; s.appendChild(h);
+    while (n && n.nodeName !== 'H2') { var nx = n.nextSibling; s.appendChild(n); n = nx; }
+    track.appendChild(s);
+  });
+  var bar = document.createElement('div'); bar.className = 'bar';
+  bar.innerHTML = '<div class="tabs">' + names.map(function (t, i) { return '<button data-i="' + i + '">' + t + '</button>'; }).join('') +
+    '</div><div class="tools"><span id="pg"></span><label><input type="checkbox" id="qz">뜻 가리기</label></div>';
+  var nav = document.createElement('div'); nav.className = 'nav';
+  nav.innerHTML = '<button id="pv">← 이전</button><div class="dots">' + names.map(function () { return '<i></i>'; }).join('') + '</div><button id="nx">다음 →</button>';
+  m.appendChild(bar); m.appendChild(track); m.appendChild(nav);
+
+  var tabs = bar.querySelectorAll('.tabs button'), dots = nav.querySelectorAll('.dots i'), cur = -1;
+  function fit() { var s = track.children[cur]; if (s) track.style.height = s.scrollHeight + 'px'; }
+  function mark(i) {
+    if (i === cur) return; cur = i;
+    tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    dots.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+    document.getElementById('pg').textContent = (i + 1) + ' / ' + names.length;
+    document.getElementById('pv').disabled = i === 0;
+    document.getElementById('nx').disabled = i === names.length - 1;
+    fit();
+  }
+  function go(i, smooth) {
+    i = Math.max(0, Math.min(names.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' });
+    mark(i);
+    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView();
+  }
+  track.addEventListener('scroll', function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, { passive: true });
+  tabs.forEach(function (b) { b.onclick = function () { go(+b.dataset.i); }; });
+  document.getElementById('pv').onclick = function () { go(cur - 1); };
+  document.getElementById('nx').onclick = function () { go(cur + 1); };
+  window.addEventListener('resize', function () { go(cur, false); });
+
+  // 뜻 가리기: 켜면 뜻·해석이 가려지고, 누르면 하나씩 보임
+  document.getElementById('qz').onchange = function () {
+    m.classList.toggle('quiz', this.checked);
+    m.querySelectorAll('.ko.show').forEach(function (e) { e.classList.remove('show'); });
+  };
+  m.addEventListener('click', function (e) {
+    var k = e.target.closest && e.target.closest('.ko');
+    if (k && m.classList.contains('quiz')) k.classList.toggle('show');
+  });
+
+  var q = +(new URLSearchParams(location.search).get('s') || 1) - 1;
+  mark(0); go(q, false);
+})();
+</script>
+</body>
+</html>
